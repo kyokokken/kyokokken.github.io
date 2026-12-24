@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Gelosoni</title>
-<meta name="claude:search" content="Gelosoni è un rompicapo comico in italiano, pensato per il telefono. Sei cuccioli animati stanno su un lettone: ne accarezzi uno, si addormenta, e chi lo vede in linea retta corre da lui, geloso. Si vince quando formano un mucchio solo. È un puzzle in 15 livelli: si può annullare quante volte si vuole, e ci sono aiuti, suoni, smorfie e una trapunta finale. Cozy puzzle game, cartoon in cui gatto, cane, coniglio, papera, riccio e maialino scivolano su una griglia.">
+<meta name="claude:search" content="Gelosoni è un rompicapo comico in italiano, pensato per il telefono. Sei cuccioli animati stanno su un lettone. Se ne accarezzi uno si addormenta, e chi lo vede in linea retta corre da lui, geloso. Si vince quando formano un mucchio solo. È un puzzle in 15 livelli, si può annullare quante volte si vuole e ci sono aiuti, suoni, smorfie e una trapunta finale. Cozy puzzle game, cartoon in cui gatto, cane, coniglio, papera, riccio e maialino scivolano su una griglia.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Sei cuccioli gelosi su un lettone. Ne accarezzi uno, si addormenta, e chi lo vede corre da lui. Riuniscili in un mucchio solo!">
+<meta name="description" content="Sei cuccioli gelosi su un lettone. Se ne accarezzi uno si addormenta, e chi lo vede corre da lui. Riesci a farne un mucchio solo?">
 <meta name="theme-color" content="#ffcb45">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 9C-9 2-10-3-8-6C-6-9-2-9 0-5C2-9 6-9 8-6C10-3 9 2 0 9Z' fill='%23ef5540' stroke='%233b1233' stroke-width='1.500'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -82,10 +82,10 @@ dialog h2{margin:0 0 14px;font:400 25px/1.1 Chango,Grandstander,sans-serif}
   </div>
   <div id="inizio">
     <button class="tasto" id="gioca" type="button">Gioca</button>
-    <button class="tasto moto" type="button">Animazioni: tutte</button>
+    <button class="tasto moto" type="button">Tante animazioni</button>
   </div>
 </main>
-<dialog id="scelta" aria-labelledby="st"><h2 id="st">Scegli un livello</h2><div id="elenco"></div><div id="opzioni"><button class="tasto moto" type="button">Animazioni: tutte</button><button class="tasto" id="chiudi" type="button">Chiudi</button></div></dialog>
+<dialog id="scelta" aria-labelledby="st"><h2 id="st">Scegli un livello</h2><div id="elenco"></div><div id="opzioni"><button class="tasto moto" type="button">Tante animazioni</button><button class="tasto" id="chiudi" type="button">Chiudi</button></div></dialog>
 
 <script>
 /* ========== Utilità ========== */
@@ -266,21 +266,21 @@ const trema=v=>{try{navigator.vibrate?.(v)}catch{}};
    g gatto, c cane, k coniglio, p papera, r riccio, m maialino. Tutti controllati con un risolutore. */
 const DIR=[[0,1],[1,0],[0,-1],[-1,0]];
 const LIVELLI=[
- ['.....|g.c..|.....|..p..|.....','Tocca un cucciolo: si\u00a0addormenta e chi lo vede corre\u00a0da\u00a0lui. Fanne un\u00a0mucchio!'],
- ['..k..|.....|.g..p|.....|.....','Chi dorme non si sposta più: scegli bene da chi cominciare.'],
- ['.....|r....|..c..|.....|m....','In diagonale non ci si vede e non si fa mucchio.'],
- ['..k..|.....|..g..|.....|..pc.','Se corrono in troppi, qualcuno può restare fuori dal mucchio.'],
- ['.....|.....|r.m.k|....g|.....','Da ogni lato ne corre uno solo: chi gli sta dietro non vede.'],
- ['...p.|.....|...c.|.....|g...r','Certe carezze servono solo a far spostare qualcun altro.'],
- ['m....|..k.g|.....|.....|c....','Annulla quante volte vuoi: sono gelosi, mica permalosi.'],
- ['..g..|p....|.....|r.c.k|.....','Cinque gelosoni! Bada a chi resta fuori, non a chi corre.'],
- ['.....|.....|.p.g.|....c|r..k.','Finché è sveglio, un geloso corre a ogni carezza che vede.'],
- ['.k..m|.....|...g.|#....|##.p.','Occhio non vede, cuore non duole: i cuscini coprono la vista.'],
+ ['.....|g.c..|.....|..p..|.....','Tocca un cucciolo e chi lo vede corre\u00a0da\u00a0lui. Riesci a farne un\u00a0mucchio\u00a0solo?'],
+ ['..k..|.....|.g..p|.....|.....','Chi dorme non si sposta più, quindi pensa bene da chi partire.'],
+ ['.....|r....|..c..|.....|m....','In diagonale non si vedono e non fanno mucchio.'],
+ ['..k..|.....|..g..|.....|..pc.','Se partono in troppi, qualcuno rischia di restare fuori.'],
+ ['.....|.....|r.m.k|....g|.....','Chi sta dietro a un altro non vede niente e resta dov\'è.'],
+ ['...p.|.....|...c.|.....|g...r','Ogni tanto conviene accarezzarne uno per spostarne un altro.'],
+ ['m....|..k.g|.....|.....|c....','Annulla pure quante volte vuoi. Sono gelosi, mica permalosi.'],
+ ['..g..|p....|.....|r.c.k|.....','Adesso sono in cinque, tieni d\'occhio chi rimane indietro.'],
+ ['.....|.....|.p.g.|....c|r..k.','Chi è ancora sveglio può correre anche più di una volta.'],
+ ['.k..m|.....|...g.|#....|##.p.','I cuscini coprono la vista. Occhio non vede, cuore non duole!'],
  ['..c..|.....|#.p.r|#...#|g..k.','Anche chi dorme copre la vista, proprio come un cuscino.'],
- ['..m.c|.....|g.k..|....r|.....','Prima di accarezzare, guarda chi sta guardando.'],
- ['p....|..#.#|..r.c|m..#.|..g..','Non serve che dormano tutti: basta che siano tutti attaccati.'],
- ['......|k.g..c|......|..p...|...rm.','Ci sono tutti e sei, e il lettone è ancora più grande.'],
- ['c...p.|...k..|..m..#|g..##.|......|.#r...','Ultimo livello. Fai con calma: nessuno ha fretta di alzarsi.'],
+ ['..m.c|.....|g.k..|....r|.....','Prima di accarezzarne uno, guarda bene chi lo sta guardando.'],
+ ['p....|..#.#|..r.c|m..#.|..g..','Possono anche restare svegli, basta che siano tutti attaccati.'],
+ ['......|k.g..c|......|..p...|...rm.','Stavolta ci sono tutti e sei, e il lettone è ancora più grande.'],
+ ['c...p.|...k..|..m..#|g..##.|......|.#r...','Questo è l\'ultimo. Fai con calma, tanto nessuno vuole alzarsi.'],
 ].map(([t,d])=>{let f=t.split('|');const w=f[0].length;while(f.length<w)f.push('.'.repeat(w));
   const L={w,h:w,chi:[],p:[],b:[],d};
   [...f.join('')].forEach((x,q)=>{if(x==='#')L.b.push(q);else if(x!=='.'){L.chi.push(x);L.p.push(q)}});return L});
@@ -394,7 +394,7 @@ function atterra(P,v){P.batte=false;umore(P,sveglio(P.i)?'ok':'dorme');P.vz=P.k=
 function emetti(P,dt){P.em=(P.em||0)-dt;if(P.em>0||!P.vis)return;const X=px(P),Y=py(P)-P.z*u;
   if(P.um==='dorme'){P.em=caso(900,1500);sprizza('zeta',X+u*.28,Y-u*.75,{vx:caso(8,22),vy:-u*.42,s:u*caso(.17,.27),d:1700,f:.995})}
   else if(P.um==='geloso'||P.um==='corsa'){P.em=70;for(const q of[-1,1])sprizza('vapore',X+q*u*.36,Y-u*.62,{vx:q*caso(60,130),vy:caso(-70,-25),s:u*caso(.05,.09),d:380,f:.93})}
-  else if(P.um==='triste'){P.em=45;for(const q of[-1,1])sprizza('goccia',X+q*u*.2,Y-u*.5,{vx:q*caso(55,110),vy:caso(-190,-130),g:620,s:u*.045,d:620,f:1});if(Math.random()<.5)sprizza('goccia',X+caso(-.34,.34)*u,Y-u*1.32,{vy:120,g:500,s:u*.03,d:430,f:1})}
+  else if(P.um==='triste'){P.em=45;for(const q of[-1,1])sprizza('goccia',X+q*u*.2,Y-u*.5,{vx:q*caso(55,110),vy:caso(-190,-130),g:620,s:u*.045,d:620,f:1});if(P.pioggia&&Math.random()<.5)sprizza('goccia',X+caso(-.34,.34)*u,Y-u*(P.y<.5?1.08:1.32),{vy:120,g:500,s:u*.03,d:430,f:1})}
   else if(P.um==='stordito'){P.em=230;sprizza('stella',X+Math.cos(ora*.008)*u*.4,Y-u*.95,{s:u*.08,d:500,vr:4})}
   else if(P.piedi===2){P.em=35;polvere(P,2,P.tiro?-Math.sign(P.tiro[0]):0,P.tiro?-Math.sign(P.tiro[1]):0)}else P.em=120}
 
@@ -451,20 +451,20 @@ function schianto(P,dx,dy){ // la botta passa di amico in amico come nella gelat
   stelle(px(P)+dx*u*.5,py(P)+dy*u*.4-u*.38,6);polvere(P,3,dx,dy);tonfo(P,P.k==='m'?.95:.2);
   const visti=new Set([P]);let giro=[P],k=0;while(giro.length&&k<5){k++;const poi=[],m=k;for(const Q of giro)for(const R of pup)if(!visti.has(R)&&!R.guida&&Math.abs(R.x-Q.x)+Math.abs(R.y-Q.y)===1){visti.add(R);poi.push(R);dopo(m*55,()=>{R.vox=(R.vox||0)+dx*3.4*f/m;R.voy=(R.voy||0)+dy*2.6*f/m;R.vsq=(R.vsq||0)+(dx?-5:5)*f/m;R.vrot=(R.vrot||0)+dx*2.6*f/m},-1)}giro=poi}}
 let soli=[],daVedere=false,inMossa=false,quiete=0;
-const piangono=()=>{for(const i of soli){const P=pup[i];P.g=P.fis=null;umore(P,'triste');P.pioggia=true}};
+const piangono=()=>{for(const i of soli){const P=pup[i];P.g=P.fis=null;umore(P,'triste');P.pioggia=!p.includes(p[i]-L.w)}}; // la nuvola sta nella casella sopra: mai davanti a un compagno
 function brontola(a){const P=pup[a],io=passo;piangono();if(soli.length)$('annulla').classList.add('chiama');umore(P,'scocciato');P.vsq=(P.vsq||0)-3;P.vrot=(P.vrot||0)+uno([-3,3]);grida(P,uno(['Ssst!','Dormo!','Ancora 5 minuti…','Ronf?!']),1100);tono([[0,150],[.12,110],[.3,140]],.34,.7,{tipo:'sawtooth',bp:[[0,500]],q:2,trem:18});
-  dici(`${Maiusc(CHI[P.k][0])} dorme già: una carezza a testa, non di più.`);dopo(1100,()=>{umore(P,'dorme');piangono()},io)}
+  const x=CHI[P.k];dici(`${Maiusc(x[0])} l'hai già accarezzat${x[1]}, adesso lascial${x[1]} dormire.`);dopo(1100,()=>{umore(P,'dorme');piangono()},io)}
 
 function controlla(){daVedere=inMossa=false;const g=mucchi(L,p);if(g.length===1){festa();return}
   if(cerca(L,p,s).muove)return;
   g.sort((a,b)=>b.length-a.length);soli=g.slice(1).flat();const x=CHI[pup[soli[0]].k];
-  piangono();SU.pianto();grida(pup[soli[0]],uno(['E iooo?!','Buaaah!','Qui fa freddo!']),1700);
-  dici(soli.length===1?`${Maiusc(x[0])} è rimast${x[1]} sol${x[1]}! Annulla e prova un altro ordine.`:'Serve un mucchio solo! Annulla e prova un altro ordine.');$('annulla').classList.add('chiama')}
+  piangono();SU.pianto();grida(pup[soli.find(i=>pup[i].pioggia)],uno(['E iooo?!','Buaaah!','Qui fa freddo!']),1700);
+  dici(soli.length===1?`${Maiusc(x[0])} è rimast${x[1]} sol${x[1]}! Annulla e prova in un altro modo.`:'Così non sono tutti insieme. Annulla e prova in un altro modo.');$('annulla').classList.add('chiama')}
 
 const PAROLE=['Che mucchio!','Coccole!','Ci siamo tutti!','A nanna!'];
 async function festa(zitto){
   if(vinto)return;vinto=true;fatti.add(liv);salva();punta(-1);BO.classList.add('vinto');cam.zA=1;ritmoA=1;const io=passo,fine=liv===LIVELLI.length-1;
-  $('avanti').textContent=fine?'Livello 1':'Avanti';dici(fine?'Era l\'ultimo livello: adesso puoi dormire anche tu.':'Nessuno è rimasto fuori. Buonanotte, gelosoni!');
+  $('avanti').textContent=fine?'Livello 1':'Avanti';dici(fine?'Era l\'ultimo livello, adesso puoi dormire anche tu.':'Nessuno è rimasto fuori. Buonanotte, gelosoni!');
   const giu=Math.max(...pup.map(P=>P.y)),ord=pup.slice().sort((a,b)=>a.x-b.x);
   if(zitto){pup.forEach(P=>{umore(P,'dorme');P.cap=1});notte.k=notte.a=1;trap.a=trap.y=giu+.66;parola={t:9e3,txt:PAROLE[liv%4]};return}
   parola={t:0,txt:fine?'Tutti a nanna!':PAROLE[liv%4]};SU.vinto();trema([20,40,20,40,60]);
@@ -509,7 +509,7 @@ function annulla(){if(chiuso||!mosse.length)return;const da=pup.map(P=>[P.x+P.ox
   if(!POCO){vhs=1;pup.forEach((P,i)=>{const[x,y]=da[i],X=P.x,Y=P.y;if(Math.hypot(x-X,y-Y)<.3)return;P.ox=P.oy=0;P.vox=P.voy=0;P.guida=P.indietro=true;P.piedi=1;P.x=x;P.y=y;umore(P,'shock');
     anima(380,k=>{const e=E.io(k);P.x=mix(x,X,e);P.y=mix(y,Y,e);P.z=Math.sin(Math.PI*k)*.25;P.dr=Math.sin(k*TAU*2)*.16}).then(ok=>{if(!ok)return;P.guida=P.indietro=false;P.z=P.dr=0;P.piedi=0;P.vsq=(P.vsq||0)+4;umore(P,'ok')})})}}
 function aiuto(){if(chiuso||vinto)return;sistema();if(mucchi(L,p).length===1){festa();return}const{m}=cerca(L,p,s);
-  if(m<0){dici('Da qui non si vince più: annulla almeno una carezza.');$('annulla').classList.add('chiama');return}
+  if(m<0){dici('Ormai da qui non si vince. Prova ad annullare qualche mossa.');$('annulla').classList.add('chiama');return}
   const P=pup[m];punta(m);umore(P,'felice');grida(P,'Io! Io!',1700);VERSO[P.k]();dici(`Prova ad accarezzare ${CHI[P.k][0]}.`);
   if(!POCO)for(let k=0;k<4;k++)dopo(k*360,()=>{P.vz=3.6});dopo(1700,()=>{umore(P,'ok');if(mira===m)punta(-1)})}
 
@@ -575,7 +575,8 @@ function arredo(c,ter){const ink='#3b1233',a=bx-15,cx=a*.42,cy=ter*.52,w=Math.mi
 const PALMO=new Path2D('M-18-10h36c9 8 10 22 8 34c-1 8-9 8-10 1c0 12-11 13-12 2c-1 12-12 12-13 0c-2 9-11 8-11-2l-1-10c-6 6-15 2-10-6Z');
 function figura(P){if(!P.vis)return;const X=px(P),Y=py(P),S=u/100*1.2*P.scala,sonno=P.um==='dorme',q=clamp(P.sq+P.dsq+Math.sin(P.russa*(sonno?2.1:3.2)+(sonno?0:P.ph))*(sonno?.04:.014),-.42,.55);
   c.save();c.globalAlpha=.32*Math.max(.25,1-P.z*.3);c.fillStyle='#06363f';OV(c,X+u*.05*P.scala,Y+u*.01,u*.43*P.scala*(1+q*.7)*Math.max(.45,1-P.z*.16),u*.11*P.scala);c.fill();c.restore();
-  if(P.pioggia){c.save();c.translate(X+Math.sin(ora*.002)*u*.05,Y-u*1.42);const k=u/100;c.scale(k,k);for(const[f,o]of[['#3b1233',4],['#8d86b8',0]]){c.fillStyle=f;for(const[a,b,r]of[[-24,3,15],[0,-6,21],[24,3,15],[0,8,18]]){OV(c,a,b,r+o,r*.8+o);c.fill()}}c.restore()}
+  if(P.pioggia){const alto=P.y<.5;c.save();c.translate(X+Math.sin(ora*.002)*u*.05,Y-u*(alto?1.17:1.42));const k=u/100*(alto?.68:1); // in prima fila più piccola e bassa, per non coprire il messaggio
+    c.scale(k,k);for(const[f,o]of[['#3b1233',4],['#8d86b8',0]]){c.fillStyle=f;for(const[a,b,r]of[[-24,3,15],[0,-6,21],[24,3,15],[0,8,18]]){OV(c,a,b,r+o,r*.8+o);c.fill()}}c.restore()}
   c.save();c.translate(X,Y-P.z*u);c.scale(S,S);if(P.dr){c.translate(0,-26);c.rotate(P.dr);c.translate(0,26)}c.rotate(P.rot);c.transform(1,0,-(P.lean+P.dl),1,0,0);c.scale((1+q)*(Math.abs(P.fx)<.08?.08:P.fx),1-q);cucciolo(c,P,ora/1000);c.restore()}
 const RAGGI=n=>{const f=new Path2D();for(let i=0;i<n*2;i++){const a=TAU*i/(n*2)-Math.PI/2,r=i%2?.45:1;f[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}f.closePath();return f},STELLA=RAGGI(5);
 const COR=['#ef5540','#ffd02e','#2aa9a8','#ff7d9c','#fff3d9','#c3adf0'];
@@ -692,7 +693,7 @@ $('suono').onclick=()=>{suoni=!suoni;icona();salva();if(suoni)SU.plop(3);else ac
 $('livelli').onclick=()=>{$('elenco').innerHTML=LIVELLI.map((_,i)=>`<button type="button" data-n="${i}" class="${fatti.has(i)?'ok':''}" ${i===liv?'aria-current="true"':''} aria-label="Livello ${i+1}${fatti.has(i)?', risolto':''}">${i+1}</button>`).join('');SU.pop();$('scelta').showModal()};
 $('elenco').onclick=e=>{const b=e.target.closest('button');if(b){$('scelta').close();vaiA(+b.dataset.n)}};
 $('chiudi').onclick=()=>$('scelta').close();$('scelta').addEventListener('click',e=>{if(e.target===$('scelta'))$('scelta').close()});
-function moto(k){POCO=k;document.documentElement.classList.toggle('poco',k);document.querySelectorAll('.moto').forEach(b=>b.textContent='Animazioni: '+(k?'poche':'tutte'))}
+function moto(k){POCO=k;document.documentElement.classList.toggle('poco',k);document.querySelectorAll('.moto').forEach(b=>b.textContent=(k?'Poche':'Tante')+' animazioni')}
 document.querySelectorAll('.moto').forEach(b=>b.onclick=()=>{moto(!POCO);salva()});
 addEventListener('keydown',e=>{toccato=true;if($('scelta').open||scena!=='gioco')return;const k=e.key.toLowerCase();if(k==='z'||k==='u'){e.preventDefault();annulla()}else if(k==='r'&&!e.metaKey&&!e.ctrlKey)$('daccapo').click()});
 addEventListener('resize',misura);
