@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <title>Gelosoni</title>
-<meta name="claude:search" content="Gelosoni è un gioco puzzle comico in italiano, pensato per il telefono. Sei cuccioli animati stanno su un lettone: ne accarezzi uno, si addormenta e quelli che lo vedono in linea retta corrono gelosi ad accoccolarsi. Si vince quando formano un mucchio solo. Ha 15 livelli, annulla, aiuto, suoni, espressioni buffe e una trapunta finale. Cozy puzzle game, cartoon in cui gatto, cane, coniglio, papera, riccio e maialino scivolano su una griglia.">
+<meta name="claude:search" content="Gelosoni è un rompicapo comico in italiano, pensato per il telefono. Sei cuccioli animati stanno su un lettone: ne accarezzi uno, si addormenta, e chi lo vede in linea retta corre da lui, geloso. Si vince quando formano un mucchio solo. È un puzzle in 15 livelli: si può annullare quante volte si vuole, e ci sono aiuti, suoni, smorfie e una trapunta finale. Cozy puzzle game, cartoon in cui gatto, cane, coniglio, papera, riccio e maialino scivolano su una griglia.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="description" content="Accarezza un cucciolo e gli altri correranno gelosi ad accoccolarsi. Falli dormire tutti in un mucchio solo!">
+<meta name="description" content="Sei cuccioli gelosi su un lettone. Ne accarezzi uno, si addormenta, e chi lo vede corre da lui. Riuniscili in un mucchio solo!">
 <meta name="theme-color" content="#ffcb45">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Cpath d='M0 9C-9 2-10-3-8-6C-6-9-2-9 0-5C2-9 6-9 8-6C10-3 9 2 0 9Z' fill='%23ef5540' stroke='%233b1233' stroke-width='1.500'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -27,7 +27,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 button:focus-visible{outline:4px solid #fff;outline-offset:3px}
 header{position:absolute;top:calc(var(--t) + 10px);left:14px;right:14px;display:flex;justify-content:space-between}
 #suono{width:52px;padding:0}
-#dice{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);margin:0;padding:0 14px;display:grid;place-items:center;text-align:center;text-wrap:balance;font-size:clamp(15px,calc(var(--ph)*.2),20px);transition:opacity .25s}
+#dice{position:absolute;left:var(--px);top:var(--py);width:var(--pw);height:var(--ph);margin:0;padding:0 14px;display:grid;place-items:center;text-align:center;text-wrap:balance;line-height:1.2;font-size:clamp(15px,calc(var(--ph)*.2),20px);transition:opacity .25s}
 #tavola{position:absolute;left:var(--bx);top:var(--by);width:var(--bw);height:var(--bw)}
 #tavola button{position:absolute;border-radius:34%}
 #tasti{position:absolute;left:14px;right:14px;bottom:calc(var(--b) + 16px);display:flex;justify-content:center;gap:10px}
@@ -266,23 +266,23 @@ const trema=v=>{try{navigator.vibrate?.(v)}catch{}};
    g gatto, c cane, k coniglio, p papera, r riccio, m maialino. Tutti controllati con un risolutore. */
 const DIR=[[0,1],[1,0],[0,-1],[-1,0]];
 const LIVELLI=[
- ['.....|g.c..|.....|..p..|.....','Tocca un cucciolo: si addormenta, e chi lo vede corre da lui, geloso. Falli stare tutti vicini!'],
- ['..k..|.....|.g..p|.....|.....','Chi dorme non si sposta più. Chi conviene far correre per primo?'],
- ['.....|r....|..c..|.....|m....','Ci si vede solo in linea retta, mai in diagonale.'],
- ['..k..|.....|..g..|.....|..pc.','Se corrono subito in tanti, qualcuno può restare fuori.'],
- ['.....|.....|r.m.k|....g|.....'],
- ['...p.|.....|...c.|.....|g...r','Una carezza serve anche a portare qualcuno nel punto giusto.'],
- ['m....|..k.g|.....|.....|c....'],
- ['..g..|p....|.....|r.c.k|.....','Cinque gelosoni. Guarda chi resta solo, non chi arriva.'],
- ['.....|.....|.p.g.|....c|r..k.'],
- ['.k..m|.....|...g.|#....|##.p.','I cuscini coprono la vista: dietro non si vede niente.'],
- ['..c..|.....|#.p.r|#...#|g..k.'],
- ['..m.c|.....|g.k..|....r|.....'],
- ['p....|..#.#|..r.c|m..#.|..g..'],
- ['......|k.g..c|......|..p...|...rm.','Sei gelosoni in un lettone ancora più grande.'],
- ['c...p.|...k..|..m..#|g..##.|......|.#r...','L\'ultimo. Prenditi tutto il tempo che vuoi.'],
+ ['.....|g.c..|.....|..p..|.....','Tocca un cucciolo: si\u00a0addormenta e chi lo vede corre\u00a0da\u00a0lui. Fanne un\u00a0mucchio!'],
+ ['..k..|.....|.g..p|.....|.....','Chi dorme non si sposta più: scegli bene da chi cominciare.'],
+ ['.....|r....|..c..|.....|m....','In diagonale non ci si vede e non si fa mucchio.'],
+ ['..k..|.....|..g..|.....|..pc.','Se corrono in troppi, qualcuno può restare fuori dal mucchio.'],
+ ['.....|.....|r.m.k|....g|.....','Da ogni lato ne corre uno solo: chi gli sta dietro non vede.'],
+ ['...p.|.....|...c.|.....|g...r','Certe carezze servono solo a far spostare qualcun altro.'],
+ ['m....|..k.g|.....|.....|c....','Annulla quante volte vuoi: sono gelosi, mica permalosi.'],
+ ['..g..|p....|.....|r.c.k|.....','Cinque gelosoni! Bada a chi resta fuori, non a chi corre.'],
+ ['.....|.....|.p.g.|....c|r..k.','Finché è sveglio, un geloso corre a ogni carezza che vede.'],
+ ['.k..m|.....|...g.|#....|##.p.','Occhio non vede, cuore non duole: i cuscini coprono la vista.'],
+ ['..c..|.....|#.p.r|#...#|g..k.','Anche chi dorme copre la vista, proprio come un cuscino.'],
+ ['..m.c|.....|g.k..|....r|.....','Prima di accarezzare, guarda chi sta guardando.'],
+ ['p....|..#.#|..r.c|m..#.|..g..','Non serve che dormano tutti: basta che siano tutti attaccati.'],
+ ['......|k.g..c|......|..p...|...rm.','Ci sono tutti e sei, e il lettone è ancora più grande.'],
+ ['c...p.|...k..|..m..#|g..##.|......|.#r...','Ultimo livello. Fai con calma: nessuno ha fretta di alzarsi.'],
 ].map(([t,d])=>{let f=t.split('|');const w=f[0].length;while(f.length<w)f.push('.'.repeat(w));
-  const L={w,h:w,chi:[],p:[],b:[],d:d||'Un mucchio solo, senza lasciare fuori nessuno.'};
+  const L={w,h:w,chi:[],p:[],b:[],d};
   [...f.join('')].forEach((x,q)=>{if(x==='#')L.b.push(q);else if(x!=='.'){L.chi.push(x);L.p.push(q)}});return L});
 
 /* ========== Regole ========== */
@@ -329,7 +329,7 @@ function cuori(P,n){for(let i=0;i<n;i++)dopo(i*90,()=>sprizza('cuore',px(P)+caso
 function polvere(P,n=1,dx=0,dy=0){for(let i=0;i<n;i++)sprizza('polvere',px(P)+caso(-.2,.2)*u,py(P)-u*.02,{vx:-dx*caso(30,130)+caso(-25,25),vy:-dy*caso(20,80)-caso(5,45),s:u*caso(.06,.13),d:420,f:.93})}
 function stelle(x,y,n){for(let i=0;i<n;i++){const a=caso(0,TAU),v=caso(90,250);sprizza('stella',x,y,{vx:Math.cos(a)*v,vy:Math.sin(a)*v,s:u*caso(.07,.13),d:520,f:.93,vr:caso(-9,9)})}}
 function grida(P,txt,d=1000){voci=voci.filter(v=>v.P!==P);voci.push({P,txt,t:0,d,r:caso(-.13,.13)})}
-const ESCLAMA={g:['Miao?!','Ehi!','E io?!'],c:['Bau?!','E io?!','Ma come?!'],k:['Uffa!','Eh?!','E io?!'],p:['Qua! Qua!','Quaaa?!'],r:['Sniff!','Come?!','E io?!'],m:['Oink?!','Eeeh?!','E io?!']};
+const ESCLAMA={g:['Miao?!','Ehi!','E io?!'],c:['Bau?!','Tocca a me!','Ma come?!'],k:['Uffa!','Non vale!','Anch\'io!'],p:['Qua! Qua!','Quaaa?!'],r:['Sbuff!','Come?!','E a me?!'],m:['Grunf?!','Eeeh?!','E io?!']};
 function tonfo(P,f){ // il materasso rimbalza e fa saltare gli altri
   onde.push({x:P.x,y:P.y,t:0,f});if(POCO)return;cam.k=Math.max(cam.k,f*.45);
   for(const Q of pup)if(Q!==P&&Q.vis&&!Q.guida){const d=Math.hypot(Q.x-P.x,Q.y-P.y);dopo(d*45,()=>{if(Q.z<=0&&!Q.guida)Q.vz=f*4.4/(.8+d*.45)},-1)}
@@ -452,19 +452,19 @@ function schianto(P,dx,dy){ // la botta passa di amico in amico come nella gelat
   const visti=new Set([P]);let giro=[P],k=0;while(giro.length&&k<5){k++;const poi=[],m=k;for(const Q of giro)for(const R of pup)if(!visti.has(R)&&!R.guida&&Math.abs(R.x-Q.x)+Math.abs(R.y-Q.y)===1){visti.add(R);poi.push(R);dopo(m*55,()=>{R.vox=(R.vox||0)+dx*3.4*f/m;R.voy=(R.voy||0)+dy*2.6*f/m;R.vsq=(R.vsq||0)+(dx?-5:5)*f/m;R.vrot=(R.vrot||0)+dx*2.6*f/m},-1)}giro=poi}}
 let soli=[],daVedere=false,inMossa=false,quiete=0;
 const piangono=()=>{for(const i of soli){const P=pup[i];P.g=P.fis=null;umore(P,'triste');P.pioggia=true}};
-function brontola(a){const P=pup[a],io=passo;piangono();if(soli.length)$('annulla').classList.add('chiama');umore(P,'scocciato');P.vsq=(P.vsq||0)-3;P.vrot=(P.vrot||0)+uno([-3,3]);grida(P,uno(['Shhh!','Dormo!','Ancora 5 minuti…','Ronf?!']),1100);tono([[0,150],[.12,110],[.3,140]],.34,.7,{tipo:'sawtooth',bp:[[0,500]],q:2,trem:18});
-  dici(`${Maiusc(CHI[P.k][0])} dorme già: ognuno si accarezza una volta sola.`);dopo(1100,()=>{umore(P,'dorme');piangono()},io)}
+function brontola(a){const P=pup[a],io=passo;piangono();if(soli.length)$('annulla').classList.add('chiama');umore(P,'scocciato');P.vsq=(P.vsq||0)-3;P.vrot=(P.vrot||0)+uno([-3,3]);grida(P,uno(['Ssst!','Dormo!','Ancora 5 minuti…','Ronf?!']),1100);tono([[0,150],[.12,110],[.3,140]],.34,.7,{tipo:'sawtooth',bp:[[0,500]],q:2,trem:18});
+  dici(`${Maiusc(CHI[P.k][0])} dorme già: una carezza a testa, non di più.`);dopo(1100,()=>{umore(P,'dorme');piangono()},io)}
 
 function controlla(){daVedere=inMossa=false;const g=mucchi(L,p);if(g.length===1){festa();return}
   if(cerca(L,p,s).muove)return;
   g.sort((a,b)=>b.length-a.length);soli=g.slice(1).flat();const x=CHI[pup[soli[0]].k];
-  piangono();SU.pianto();grida(pup[soli[0]],uno(['E iooo?!','Buaaah!','Tutto solo!']),1700);
-  dici(soli.length===1?`${Maiusc(x[0])} è rimast${x[1]} sol${x[1]}! Torna indietro e prova un altro ordine.`:'Sono rimasti divisi! Torna indietro e prova un altro ordine.');$('annulla').classList.add('chiama')}
+  piangono();SU.pianto();grida(pup[soli[0]],uno(['E iooo?!','Buaaah!','Qui fa freddo!']),1700);
+  dici(soli.length===1?`${Maiusc(x[0])} è rimast${x[1]} sol${x[1]}! Annulla e prova un altro ordine.`:'Serve un mucchio solo! Annulla e prova un altro ordine.');$('annulla').classList.add('chiama')}
 
-const PAROLE=['Mucchio!','Coccole!','Tutti qui!','A nanna!'];
+const PAROLE=['Che mucchio!','Coccole!','Ci siamo tutti!','A nanna!'];
 async function festa(zitto){
   if(vinto)return;vinto=true;fatti.add(liv);salva();punta(-1);BO.classList.add('vinto');cam.zA=1;ritmoA=1;const io=passo,fine=liv===LIVELLI.length-1;
-  $('avanti').textContent=fine?'Dal primo':'Avanti';dici(fine?'Tutti a nanna! Hai finito tutti i livelli.':'Bravo mucchio! Nessuno è rimasto fuori.');
+  $('avanti').textContent=fine?'Livello 1':'Avanti';dici(fine?'Era l\'ultimo livello: adesso puoi dormire anche tu.':'Nessuno è rimasto fuori. Buonanotte, gelosoni!');
   const giu=Math.max(...pup.map(P=>P.y)),ord=pup.slice().sort((a,b)=>a.x-b.x);
   if(zitto){pup.forEach(P=>{umore(P,'dorme');P.cap=1});notte.k=notte.a=1;trap.a=trap.y=giu+.66;parola={t:9e3,txt:PAROLE[liv%4]};return}
   parola={t:0,txt:fine?'Tutti a nanna!':PAROLE[liv%4]};SU.vinto();trema([20,40,20,40,60]);
@@ -480,9 +480,10 @@ async function festa(zitto){
   SU.luce();notte.a=1;if(!await pausa(260,io))return;SU.ninna()}
 
 /* ========== Livelli e transizioni ========== */
-function etichette(){el.forEach((e,i)=>{e.style.left=col(p[i])*100/L.w+'%';e.style.top=rig(p[i])*100/L.h+'%';const x=CHI[L.chi[i]];e.setAttribute('aria-label',`${Maiusc(x[0])}, ${sveglio(i)?'svegli'+x[1]:'dorme'}, fila ${rig(p[i])+1}, colonna ${col(p[i])+1}`)})}
+function etichette(){el.forEach((e,i)=>{e.style.left=col(p[i])*100/L.w+'%';e.style.top=rig(p[i])*100/L.h+'%';const x=CHI[L.chi[i]];e.setAttribute('aria-label',`${Maiusc(x[0])}, ${sveglio(i)?'svegli':'addormentat'}${x[1]}, riga ${rig(p[i])+1}, colonna ${col(p[i])+1}`)})}
 function bottoni(){$('annulla').disabled=$('daccapo').disabled=!mosse.length;$('annulla').classList.remove('chiama')}
-function dici(t){if($('dice').textContent!==t)$('dice').textContent=t}
+function dici(t){if($('dice').textContent!==t)$('dice').textContent=t;adatta()}
+function adatta(){const e=$('dice');e.style.fontSize='';for(let f=parseFloat(getComputedStyle(e).fontSize);f>12&&e.scrollHeight>e.clientHeight;)e.style.fontSize=(f-=.5)+'px'} // il messaggio non esce mai dal riquadro
 function salva(){try{localStorage.setItem('gelosoni.v1',JSON.stringify({liv,fatti:[...fatti],suoni,poco:POCO}))}catch{}}
 function punta(i){mira=i>=0&&i<p.length&&sveglio(i)&&!vinto?i:-1;miraV=mira<0?[]:carezza(L,p,s,mira).vede}
 function pulisci(){passo++;soli=[];daVedere=inMossa=false;quiete=0;scena='gioco';BO.classList.remove('titolo','vinto');vinto=false;notte.a=0;trap.a=L.h+1.2;parola=null;vetro=null;voci=[];cam.zA=1;ritmoA=1;mano.su=false;fermo=0;punta(-1);premuto=-1}
@@ -500,7 +501,7 @@ async function passa(f,P){ // il cerchio nero si stringe su un cucciolo, che ti 
   iride.on=true;iride.x=P?px(P):W/2;iride.y=P?py(P)-u*.4:by+B/2;
   if(POCO){await anima(200,k=>iride.r=R*(1-k),-1);f();await anima(200,k=>iride.r=R*k,-1)}
   else{await anima(440,k=>iride.r=mix(R,P?q:0,1-(1-k)**3),-1);
-    if(P){P.um='scocciato';P.vsq=(P.vsq||0)-4;if(Math.random()<.5)grida(P,uno(['Notte!','Ciao!','Shhh!','Sogni d\'oro!']),600);await pausa(520,-1);await anima(170,k=>iride.r=q*(1-k*k),-1)}
+    if(P){P.um='scocciato';P.vsq=(P.vsq||0)-4;if(Math.random()<.5)grida(P,uno(['Notte!','Ciao!','A dopo!','Sogni d\'oro!']),600);await pausa(520,-1);await anima(170,k=>iride.r=q*(1-k*k),-1)}
     f();iride.x=W/2;iride.y=by+B/2;await pausa(70,-1);BO.classList.remove('chiuso');SU.iride(0);await anima(420,k=>iride.r=R*k*k,-1)}
   iride.on=false;chiuso=false;BO.classList.remove('chiuso')}
 function vaiA(n){if(!chiuso)passa(()=>apri(n),scena==='gioco'&&pup.length?uno(pup):null)}
@@ -508,7 +509,7 @@ function annulla(){if(chiuso||!mosse.length)return;const da=pup.map(P=>[P.x+P.ox
   if(!POCO){vhs=1;pup.forEach((P,i)=>{const[x,y]=da[i],X=P.x,Y=P.y;if(Math.hypot(x-X,y-Y)<.3)return;P.ox=P.oy=0;P.vox=P.voy=0;P.guida=P.indietro=true;P.piedi=1;P.x=x;P.y=y;umore(P,'shock');
     anima(380,k=>{const e=E.io(k);P.x=mix(x,X,e);P.y=mix(y,Y,e);P.z=Math.sin(Math.PI*k)*.25;P.dr=Math.sin(k*TAU*2)*.16}).then(ok=>{if(!ok)return;P.guida=P.indietro=false;P.z=P.dr=0;P.piedi=0;P.vsq=(P.vsq||0)+4;umore(P,'ok')})})}}
 function aiuto(){if(chiuso||vinto)return;sistema();if(mucchi(L,p).length===1){festa();return}const{m}=cerca(L,p,s);
-  if(m<0){dici('Da qui non si riesce più. Annulla una mossa e riprova.');$('annulla').classList.add('chiama');return}
+  if(m<0){dici('Da qui non si vince più: annulla almeno una carezza.');$('annulla').classList.add('chiama');return}
   const P=pup[m];punta(m);umore(P,'felice');grida(P,'Io! Io!',1700);VERSO[P.k]();dici(`Prova ad accarezzare ${CHI[P.k][0]}.`);
   if(!POCO)for(let k=0;k<4;k++)dopo(k*360,()=>{P.vz=3.6});dopo(1700,()=>{umore(P,'ok');if(mira===m)punta(-1)})}
 
@@ -516,7 +517,7 @@ function aiuto(){if(chiuso||vinto)return;sistema();if(mucchi(L,p).length===1){fe
 function bussa(){const k=uno(pup.filter((_,i)=>sveglio(i)))?.k;if(!k)return;const P=nuovo(k,-1);P.um='vetro';vetro={P,t:0,f:0}}
 
 /* Schermata iniziale: sei cuccioli stretti in un letto troppo piccolo */
-const FRASI=['Fatti in là!','È mio!','No, mio!','Spingi tu!','Uffa!','Mi pesti!','Più in là!','C\'ero prima io!'];
+const FRASI=['Fatti in là!','È mio!','No, mio!','Non spingere!','Uffa!','Ahi, la coda!','Giù le zampe!','C\'ero prima io!'];
 function titolo(){pulisci();scena='titolo';BO.classList.add('titolo');L={w:5,h:5,chi:[],p:[],b:[],d:''};u=B/5;cus=[];p=[];s=0;
   pup=[...'kmrgpc'].map((k,i)=>Object.assign(nuovo(k,i,i<3?.42+i*1.58:.42+(i-3)*1.58,i<3?1.2:2.45),{scala:1.5}));trap.y=trap.a=2.98;fondo();spinta=1800}
 let spinta=0,verso=1;
@@ -532,7 +533,7 @@ function misura(){W=innerWidth;H=innerHeight;const st=getComputedStyle($('ui'));
   else{const sotto=146,libero=H-sotto;B=Math.min(W-32,libero*.67);bx=(W-B)/2;by=H-sotto-B;hb=clamp(by-margT-62-70,92,160)}
   u=B/L.w;const r=document.documentElement.style,set=(k,v)=>r.setProperty(k,v+'px');set('--bx',bx);set('--by',by);set('--bw',B);
   if(largo){set('--px',14);set('--py',80);set('--pw',bx-44);set('--ph',H-100)}else{set('--px',bx+12);set('--py',by-hb+16);set('--pw',B-24);set('--ph',hb-40)}
-  fondo()}
+  adatta();fondo()}
 
 /* ========== Sfondo fermo: parete, letto, materasso ========== */
 const R=(c,x,y,w,h,r)=>{c.beginPath();c.roundRect(x,y,w,h,r)};
@@ -683,7 +684,7 @@ for(const t of['pointerleave','focusout','pointercancel'])Tv.addEventListener(t,
 addEventListener('pointerdown',e=>{toccato=true;audio();dito.x=e.clientX;dito.y=e.clientY;dito.t=ora;if(vetro&&vetro.t<2600)vetro.t=2700;fermo=Math.min(fermo,0)},true);
 addEventListener('pointermove',e=>{dito.x=e.clientX;dito.y=e.clientY;dito.t=ora},{passive:true});
 tela.addEventListener('pointerdown',e=>{if(chiuso)return;const P=pup.map(P=>[Math.hypot(px(P)-e.clientX,py(P)-u*.4*P.scala-e.clientY),P]).sort((a,b)=>a[0]-b[0])[0]; // solletico sul titolo e a festa finita
-  if((scena==='titolo'||vinto)&&P&&P[0]<u*.6*P[1].scala){const Q=P[1];Q.vsq=(Q.vsq||0)+7;Q.vrot=(Q.vrot||0)+caso(-4,4);if(scena==='titolo'){VERSO[Q.k]();Q.vz=3;Q.g=null;umore(Q,'felice');grida(Q,uno(ESCLAMA[Q.k]),800);dopo(900,()=>umore(Q,'ok'))}else{SU.plop();grida(Q,uno(['Shhh!','Ronf…','Mmm…']),900)}cuori(Q,2)}});
+  if((scena==='titolo'||vinto)&&P&&P[0]<u*.6*P[1].scala){const Q=P[1];Q.vsq=(Q.vsq||0)+7;Q.vrot=(Q.vrot||0)+caso(-4,4);if(scena==='titolo'){VERSO[Q.k]();Q.vz=3;Q.g=null;umore(Q,'felice');grida(Q,uno(ESCLAMA[Q.k]),800);dopo(900,()=>umore(Q,'ok'))}else{SU.plop();grida(Q,uno(['Ssst!','Ronf…','Mmm…']),900)}cuori(Q,2)}});
 $('annulla').onclick=annulla;$('daccapo').onclick=()=>{if(!chiuso){SU.nastro();vhs=POCO?0:1;const n=liv;apri(n)}};$('aiuto').onclick=aiuto;$('avanti').onclick=()=>vaiA((liv+1)%LIVELLI.length);
 $('gioca').onclick=()=>{toccato=true;SU.molla(1.4);passa(()=>apri(liv),null)};
 function icona(){$('suono').setAttribute('aria-pressed',suoni);$('suono').innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500h4l5-4.500v14l-5-4.500H4Z"/>${suoni?'<path d="M16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/>':'<path d="M17 9.500l5 5M22 9.500l-5 5"/>'}</svg>`}
@@ -703,7 +704,7 @@ caldo?.snapshot?.(()=>scena==='gioco'?{liv,m:mosse.map(x=>x.a)}:{});
 function avvia(d){let v={};try{v=JSON.parse(localStorage.getItem('gelosoni.v1'))||{}}catch{}
   fatti=new Set((Array.isArray(v.fatti)?v.fatti:[]).filter(i=>Number.isInteger(i)&&i>=0&&i<LIVELLI.length));suoni=v.suoni!==false;icona();moto(v.poco===true);liv=clamp(v.liv|0,0,LIVELLI.length-1);
   misura();if(Number.isInteger(d?.liv))apri(d.liv,Array.isArray(d.m)?d.m:[],true);else titolo();requestAnimationFrame(giro)}
-document.fonts?.load?.('40px Chango').catch(()=>{});document.fonts?.load?.('800 20px Grandstander').catch(()=>{});
+document.fonts?.load?.('40px Chango').catch(()=>{});document.fonts?.load?.('800 20px Grandstander').then(adatta).catch(()=>{});
 caldo?.ready?caldo.ready(avvia):avvia(caldo?.data);
 
 </script>
